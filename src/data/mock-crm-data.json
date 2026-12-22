@@ -1,0 +1,364 @@
+{
+  "customers": [
+    {
+      "id": "cust-1",
+      "name": "김지현",
+      "phone": "010-2345-6789",
+      "email": "jihyun.kim@example.com",
+      "gender": "female",
+      "birth_date": "1993-04-15",
+      "marketing_consent": true,
+      "purchase_count": 6,
+      "total_spent": 178800,
+      "last_order_at": "2026-12-12T11:20:00+09:00",
+      "memo": "가정용 고등어 3팩 정기 재구매 고객 (가락본점 식탁 QR 유입)",
+      "created_at": "2026-04-12T10:00:00+09:00",
+      "tags": [
+        "#가정용",
+        "#고등어3팩",
+        "#VIP단골"
+      ],
+      "points": 4500,
+      "stamps": 6,
+      "avg_cycle_days": 25,
+      "last_contacted_at": "2026-12-18T13:25:45.768Z",
+      "coupons": [
+        "SECRET3000"
+      ]
+    },
+    {
+      "id": "cust-2",
+      "name": "이준호",
+      "phone": "010-8765-4321",
+      "email": "junho.lee@example.com",
+      "gender": "male",
+      "birth_date": "1988-09-22",
+      "marketing_consent": true,
+      "purchase_count": 4,
+      "total_spent": 239200,
+      "last_order_at": "2026-12-10T15:40:00+09:00",
+      "memo": "제철 숙성화덕생선구이 모둠 6팩 가족 식사용 구매",
+      "created_at": "2026-05-18T14:30:00+09:00",
+      "tags": [
+        "#가정용",
+        "#모둠6팩",
+        "#정기재구매"
+      ],
+      "points": 3800,
+      "stamps": 4,
+      "avg_cycle_days": 28,
+      "last_contacted_at": null,
+      "coupons": [
+        "FREESHIP"
+      ]
+    },
+    {
+      "id": "cust-3",
+      "name": "박서연",
+      "phone": "010-3456-7890",
+      "email": "seoyeon.park@example.com",
+      "gender": "female",
+      "birth_date": "1984-11-03",
+      "marketing_consent": true,
+      "purchase_count": 3,
+      "total_spent": 297000,
+      "last_order_at": "2026-09-15T09:10:00+09:00",
+      "memo": "명절·부모님 선물세트 구매 고객 (설 선물 사전 예약 알림 타깃)",
+      "created_at": "2026-03-04T12:00:00+09:00",
+      "tags": [
+        "#선물용",
+        "#감사선물세트",
+        "#명절타깃"
+      ],
+      "points": 5500,
+      "stamps": 3,
+      "avg_cycle_days": 90,
+      "last_contacted_at": null,
+      "coupons": [
+        "WINBACK5000"
+      ]
+    },
+    {
+      "id": "cust-4",
+      "name": "최동훈",
+      "phone": "010-9988-7766",
+      "email": "donghoon.choi@example.com",
+      "gender": "male",
+      "birth_date": "1979-06-18",
+      "marketing_consent": true,
+      "purchase_count": 2,
+      "total_spent": 198000,
+      "last_order_at": "2026-10-25T18:05:00+09:00",
+      "memo": "부모님 감사 선물세트 + 감사 카드 문구 작성",
+      "created_at": "2026-06-20T16:15:00+09:00",
+      "tags": [
+        "#선물용",
+        "#감사선물세트"
+      ],
+      "points": 2000,
+      "stamps": 2,
+      "avg_cycle_days": 60,
+      "last_contacted_at": null,
+      "coupons": []
+    },
+    {
+      "id": "cust-5",
+      "name": "정유진",
+      "phone": "010-5432-1098",
+      "email": "yujin.jung@example.com",
+      "gender": "female",
+      "birth_date": "2001-02-14",
+      "marketing_consent": true,
+      "purchase_count": 0,
+      "total_spent": 0,
+      "last_order_at": null,
+      "memo": "한남점 인스타그램 유입 신규 회원",
+      "created_at": "2026-12-19T20:12:00+09:00",
+      "tags": [
+        "#신규회원",
+        "#한남점인스타"
+      ],
+      "points": 1000,
+      "stamps": 0,
+      "avg_cycle_days": null,
+      "last_contacted_at": null,
+      "coupons": [
+        "WELCOME3000"
+      ]
+    },
+    {
+      "id": "cust-6",
+      "name": "강민수",
+      "phone": "010-6677-8899",
+      "email": "minsu.kang@example.com",
+      "gender": "male",
+      "birth_date": "1972-11-24",
+      "marketing_consent": true,
+      "purchase_count": 5,
+      "total_spent": 495000,
+      "last_order_at": "2026-12-16T13:45:00+09:00",
+      "memo": "기업 거래처 선물세트 반복 구매 VIP",
+      "created_at": "2026-02-10T09:00:00+09:00",
+      "tags": [
+        "#선물용",
+        "#기업단체",
+        "#VIP단골"
+      ],
+      "points": 7200,
+      "stamps": 5,
+      "avg_cycle_days": 45,
+      "last_contacted_at": "2026-12-18T13:25:45.768Z",
+      "coupons": [
+        "FREESHIP"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1",
+      "order_number": "MA-20261216-801",
+      "customer_id": "cust-6",
+      "customer_name": "강민수",
+      "customer_phone": "010-6677-8899",
+      "shipping_address": "서울 송파구 중대로 135 (감사 카드: 올 한 해도 감사했습니다)",
+      "product_id": "prod-ma3",
+      "product_name": "만애옥 감사 선물세트 (총 9팩)",
+      "quantity": 1,
+      "amount": 99000,
+      "payment_method": "체험 주문",
+      "status": "PAID",
+      "created_at": "2026-12-16T13:45:00+09:00"
+    },
+    {
+      "id": "ord-2",
+      "order_number": "MA-20261212-742",
+      "customer_id": "cust-1",
+      "customer_name": "김지현",
+      "customer_phone": "010-2345-6789",
+      "shipping_address": "서울 용산구 한남대로 42 (가정용 재주문)",
+      "product_id": "prod-ma1",
+      "product_name": "대왕촉촉 고등어구이 (3팩)",
+      "quantity": 1,
+      "amount": 29800,
+      "payment_method": "체험 주문",
+      "status": "SHIPPING",
+      "created_at": "2026-12-12T11:20:00+09:00"
+    },
+    {
+      "id": "ord-3",
+      "order_number": "MA-20261210-689",
+      "customer_id": "cust-2",
+      "customer_name": "이준호",
+      "customer_phone": "010-8765-4321",
+      "shipping_address": "서울 송파구 올림픽로 300",
+      "product_id": "prod-ma2",
+      "product_name": "제철 숙성화덕생선구이 모둠 (총 6팩)",
+      "quantity": 1,
+      "amount": 59800,
+      "payment_method": "체험 주문",
+      "status": "COMPLETED",
+      "created_at": "2026-12-10T15:40:00+09:00"
+    }
+  ],
+  "crmLogs": [
+    {
+      "id": "log-ma-1",
+      "segment_name": "가정용 고객 (고등어 3팩 구매)",
+      "message": "[만애옥] #{name}님, 지난번 드신 고등어 세 팩, 장바구니에 다시 담아 드릴까요? 오늘은 밥만 지으세요. 생선은 만애옥이 구웠습니다.",
+      "recipient_count": 2,
+      "is_simulation": true,
+      "created_at": "2026-12-18T13:25:45.768Z"
+    },
+    {
+      "id": "log-ma-2",
+      "segment_name": "선물 고객 (명절·부모님 선물)",
+      "message": "[만애옥] #{name}님, 올해 설 선물 예약을 시작했습니다. 이번에 담은 생선을 만나 보세요. 마음을 전하는 감사 카드도 함께 동봉해 드립니다.",
+      "recipient_count": 3,
+      "is_simulation": true,
+      "created_at": "2026-12-15T14:00:00+09:00"
+    }
+  ],
+  "popups": [
+    {
+      "id": "pop-ma1",
+      "badge": "歲月養味 · SINCE 1978",
+      "title": "가족의 시간이 깊어지는 집, 만애옥",
+      "content": "1978년 완도 현미상회의 마음을 담아 450℃ 화덕에서 구웠습니다.\n오늘은 밥만 지으세요. 생선은 만애옥이 구웠습니다.\n(※ 현재 기획안 시연용 페이지입니다.)",
+      "image_url": "/images/manaeok/mackerel-table.jpg",
+      "button_text": "우리 집 생선 고르기",
+      "link_url": "#products",
+      "theme": "warm",
+      "is_active": false,
+      "created_at": "2026-12-22T09:00:00+09:00"
+    }
+  ],
+  "boardPosts": [
+    {
+      "id": "post-ma-1",
+      "type": "notice",
+      "title": "[안내] 만애옥 온라인 상품 팩 수·가격 및 판매 전 확인 사항",
+      "content": "안녕하세요, 만애옥입니다.\n\n현재 쇼핑몰에 표시된 상품 3종(대왕촉촉 고등어구이 3팩, 제철 숙성화덕생선구이 모둠 6팩, 만애옥 감사 선물세트 9팩)의 팩 수와 가격은 기획안 제안 기준입니다.\n\n정식 판매 전 아래 사항을 꼼꼼히 확정하여 안내해 드리겠습니다.\n- 팩당 중량 및 뼈 유무, 어종별 원산지\n- 포장비와 배송비를 반영한 최종 판매가\n- 완제품 테스트 후 보관 방법 및 데우는 시간\n- 실제 포장 및 구성 사진 교체",
+      "author_name": "만애옥",
+      "author_phone": "",
+      "is_pinned": true,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 42,
+      "created_at": "2026-12-20T10:00:00+09:00"
+    },
+    {
+      "id": "post-ma-2",
+      "type": "notice",
+      "title": "[선물 안내] 감사 카드 문구 작성 및 기업·단체 견적 요청 방법",
+      "content": "만애옥 감사 선물세트는 보내는 분의 마음을 적은 감사 카드를 함께 넣어드립니다.\n기업·단체 고객님께서는 홈페이지 '선물과 단체 주문' 섹션에서 희망 수량, 예산, 수령일, 배송지 수를 남겨주시면 빠르게 안내해 드리겠습니다.",
+      "author_name": "만애옥",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": null,
+      "replied_at": null,
+      "views": 28,
+      "created_at": "2026-12-19T14:20:00+09:00"
+    },
+    {
+      "id": "post-ma-3",
+      "type": "free",
+      "title": "[집에서 먹었어요] 가락본점에서 먹던 고등어구이를 집 식탁에서도!",
+      "content": "매장에서 식사하고 QR 코드로 바로 찾아 주문해 봤습니다. 퇴근하고 따뜻한 밥만 지어서 올려 먹으니 가족들 반응이 정말 좋았어요.",
+      "author_name": "김지현",
+      "author_phone": "",
+      "is_pinned": false,
+      "reply_content": "지현님, 만애옥의 맛을 집 식탁에서도 따뜻하게 즐겨주셔서 감사합니다!",
+      "replied_at": "2026-12-20T16:30:00+09:00",
+      "views": 31,
+      "likes": 12,
+      "comments": [
+        {
+          "id": "cmt-ma-1",
+          "author_name": "이준호",
+          "content": "저도 다음에는 모둠 6팩으로 가족들이랑 같이 먹어보려고요!",
+          "created_at": "2026-12-21T10:15:00+09:00"
+        }
+      ],
+      "created_at": "2026-12-18T19:10:00+09:00"
+    },
+    {
+      "id": "post-ma-4",
+      "type": "inquiry",
+      "title": "[단체 견적] 설 명절 거래처 감사 선물세트 30세트 문의",
+      "content": "희망 수량: 30세트 / 예산: 세트당 10만원 내외 / 수령 희망일: 설 연휴 1주 전 / 배송지 수: 개별 30곳\n감사 카드 문구 일괄 인쇄가 가능한지 문의드립니다.",
+      "author_name": "강민수",
+      "author_phone": "010-6677-8899",
+      "is_pinned": false,
+      "reply_content": "안녕하세요 강민수 고객님! 정식 패키지 확정 후 희망 수량과 개별 배송 일정에 맞춰 상세 견적 안내드리겠습니다. 감사합니다.",
+      "replied_at": "2026-12-19T11:20:00+09:00",
+      "views": 18,
+      "created_at": "2026-12-18T15:10:00+09:00"
+    }
+  ],
+  "dailyMetrics": [
+    {
+      "date": "2026-12-16",
+      "visitors": 42,
+      "pageViews": 98,
+      "mobile": 31,
+      "desktop": 11
+    },
+    {
+      "date": "2026-12-17",
+      "visitors": 58,
+      "pageViews": 134,
+      "mobile": 44,
+      "desktop": 14
+    },
+    {
+      "date": "2026-12-18",
+      "visitors": 76,
+      "pageViews": 189,
+      "mobile": 59,
+      "desktop": 17
+    },
+    {
+      "date": "2026-12-19",
+      "visitors": 63,
+      "pageViews": 145,
+      "mobile": 48,
+      "desktop": 15
+    },
+    {
+      "date": "2026-12-20",
+      "visitors": 89,
+      "pageViews": 212,
+      "mobile": 67,
+      "desktop": 22
+    },
+    {
+      "date": "2026-12-21",
+      "visitors": 114,
+      "pageViews": 276,
+      "mobile": 86,
+      "desktop": 28
+    },
+    {
+      "date": "2026-12-22",
+      "visitors": 135,
+      "pageViews": 271,
+      "mobile": 71,
+      "desktop": 64
+    }
+  ],
+  "productClicks": [
+    {
+      "productId": "prod-ma1",
+      "clicks": 168
+    },
+    {
+      "productId": "prod-ma2",
+      "clicks": 124
+    },
+    {
+      "productId": "prod-ma3",
+      "clicks": 90
+    }
+  ],
+  "customCoupons": []
+}
