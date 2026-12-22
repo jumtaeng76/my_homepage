@@ -139,7 +139,10 @@ export default function StorefrontStudio({
             }}
             className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-semibold ${shapeCls} ${outlineCls}`}
           >
-            <UserCheck className="h-3.5 w-3.5 shrink-0 text-blue-600" />
+            <UserCheck
+              className="h-3.5 w-3.5 shrink-0"
+              style={{ color: config.brand.primaryColor || '#9E7033' }}
+            />
             <span>
               {customerSession.name}님 ({Number(customerSession.points || 0).toLocaleString()}P)
             </span>

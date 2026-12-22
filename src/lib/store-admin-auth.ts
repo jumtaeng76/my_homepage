@@ -23,6 +23,30 @@ const ENV_LOCAL_PATH = path.join(process.cwd(), '.env.local');
 const HUB_MARKER_PATH = path.join(process.cwd(), 'src', 'data', 'mock-gdr-hub.json');
 const ADMIN01_DIR_PATH = path.join(process.cwd(), 'src', 'app', 'admin01');
 
+export const DEFAULT_SUPER_ADMIN_EMAILS = ['jumtaeng76@gmail.com'];
+
+export function getConfiguredSuperAdminEmails(): string[] {
+  const fileVars = parseDotEnvFile() as Record<string, string>;
+  const raw = (
+    fileVars.STORE_SUPER_ADMIN_EMAILS ||
+    process.env.STORE_SUPER_ADMIN_EMAILS ||
+    fileVars.STORE_SUPER_ADMIN_EMAIL ||
+    process.env.STORE_SUPER_ADMIN_EMAIL ||
+    ''
+  ).trim();
+  const fromEnv = raw
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  return Array.from(new Set([...DEFAULT_SUPER_ADMIN_EMAILS, ...fromEnv]));
+}
+
+export function isSuperAdminEmail(email?: string | null): boolean {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean) return false;
+  return getConfiguredSuperAdminEmails().includes(clean);
+}
+
 export type StoreAdminAuthMethod =
   | 'password'
   | 'supabase-owner'
@@ -553,9 +577,10 @@ export async function authenticateStoreAdmin(input: {
 
   const user = signInData.user;
   const meta = (user.user_metadata || {}) as Record<string, unknown>;
+  const superAdminMatched = isSuperAdminEmail(user.email || cleanEmail);
 
-  // 3계층(최종 소비자) 계정의 2계층(스토어 관리자) 침범 엄격 차단
-  if (meta.account_type === 'customer' || meta.role === 'customer') {
+  // 3계층(최종 소비자) 계정의 2계층(스토어 관리자) 침범 엄격 차단 (최고관리자 지정 이메일 제외)
+  if (!superAdminMatched && (meta.account_type === 'customer' || meta.role === 'customer')) {
     recordAdminFailedAttempt(input.ip);
     return {
       ok: false,
@@ -598,9 +623,19 @@ export async function authenticateStoreAdmin(input: {
     };
   }
 
-  // 독립 분양 스토어 Supabase: owner 메타데이터 또는 public.profiles role='owner' 검증 필수
-  let isOwner = meta.account_type === 'owner' || meta.role === 'owner';
-  if (!isOwner && sbService) {
+  // 독립 분양 스토어 Supabase: 최고관리자 지정 이메일, owner 메타데이터 또는 public.profiles role='owner' 검증
+  let isOwner = superAdminMatched || meta.account_type === 'owner' || meta.role === 'owner';
+  if (superAdminMatched && sbService) {
+    try {
+      const adminSb = createClient(sbUrl, sbService, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      await adminSb
+        .from('profiles')
+        .update({ role: 'owner' })
+        .eq('user_id', user.id);
+    } catch {}
+  } else if (!isOwner && sbService) {
     try {
       const adminSb = createClient(sbUrl, sbService, {
         auth: { persistSession: false, autoRefreshToken: false },

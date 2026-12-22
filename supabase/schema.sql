@@ -300,6 +300,10 @@ BEGIN
     'owner'
   ));
   v_owner_email := lower(COALESCE(NEW.email, ''));
+  -- 최고관리자 지정 이메일은 가입 경로와 관계없이 항상 owner 권한 부여
+  IF v_owner_email = 'jumtaeng76@gmail.com' THEN
+    v_account_type := 'owner';
+  END IF;
   v_owner_phone := COALESCE(BTRIM(NEW.raw_user_meta_data->>'phone_number'), '');
   v_birth_date := COALESCE(BTRIM(NEW.raw_user_meta_data->>'birth_date'), '');
   v_gender := COALESCE(BTRIM(NEW.raw_user_meta_data->>'gender'), '');
@@ -483,3 +487,15 @@ DROP TRIGGER IF EXISTS on_auth_user_created_gdr ON auth.users;
 CREATE TRIGGER on_auth_user_created_gdr
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_gdr_user();
+
+-- ============================================================================
+-- 최고관리자 계정 지정 (jumtaeng76@gmail.com)
+-- 이미 가입되어 있는 경우에도 profiles.role 및 auth.users 메타데이터를 owner로 승격합니다.
+-- ============================================================================
+UPDATE public.profiles
+SET role = 'owner'
+WHERE lower(COALESCE(email, '')) = 'jumtaeng76@gmail.com';
+
+UPDATE auth.users
+SET raw_user_meta_data = COALESCE(raw_user_meta_data, '{}'::jsonb) || '{"role":"owner","account_type":"owner"}'::jsonb
+WHERE lower(COALESCE(email, '')) = 'jumtaeng76@gmail.com';

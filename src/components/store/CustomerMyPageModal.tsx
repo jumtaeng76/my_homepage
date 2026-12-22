@@ -738,7 +738,8 @@ export default function CustomerMyPageModal({
                 <button
                   type="submit"
                   disabled={profileBusy}
-                  className="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold disabled:opacity-50 transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-lg hover:opacity-95 text-white text-sm font-bold disabled:opacity-50 transition-opacity cursor-pointer"
+                  style={{ backgroundColor: primaryColor }}
                 >
                   {profileBusy ? '저장 중...' : '회원정보 저장'}
                 </button>
@@ -831,7 +832,8 @@ export default function CustomerMyPageModal({
                       setGuestView('forgot');
                       setAuthError('');
                     }}
-                    className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
+                    className="font-semibold hover:underline cursor-pointer"
+                    style={{ color: primaryColor }}
                   >
                     비밀번호를 잊으셨나요?
                   </button>
@@ -847,7 +849,8 @@ export default function CustomerMyPageModal({
               <button
                 type="submit"
                 disabled={authBusy}
-                className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-50 cursor-pointer"
+                className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-opacity disabled:opacity-50 cursor-pointer"
+                style={{ backgroundColor: primaryColor }}
               >
                 {authBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 로그인
@@ -861,7 +864,8 @@ export default function CustomerMyPageModal({
                   <button
                     type="button"
                     onClick={onSwitchToRegister}
-                    className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
+                    className="font-semibold hover:underline cursor-pointer"
+                    style={{ color: primaryColor }}
                   >
                     회원가입
                   </button>
@@ -982,7 +986,8 @@ export default function CustomerMyPageModal({
                 <button
                   type="submit"
                   disabled={forgotBusy}
-                  className="w-full flex justify-center py-3 px-4 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors cursor-pointer"
+                  className="w-full flex justify-center py-3 px-4 rounded-md text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50 transition-opacity cursor-pointer"
+                  style={{ backgroundColor: primaryColor }}
                 >
                   {forgotBusy ? <Loader2 className="animate-spin h-5 w-5" /> : '비밀번호 재설정 링크 받기'}
                 </button>
@@ -991,7 +996,8 @@ export default function CustomerMyPageModal({
                   <button
                     type="button"
                     onClick={() => setGuestView('login')}
-                    className="text-sm font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
+                    className="text-sm font-semibold hover:underline cursor-pointer"
+                    style={{ color: primaryColor }}
                   >
                     로그인 화면으로 돌아가기
                   </button>
